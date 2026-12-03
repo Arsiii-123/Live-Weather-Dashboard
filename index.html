@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nimbus — Live Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="clear">
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">Nimbus</h1>
+    <form id="form" role="search">
+      <label for="city" style="position:absolute;left:-9999px">City name</label>
+      <input id="city" type="search" placeholder="Search a city, e.g. Karachi" autocomplete="off">
+      <button class="btn main" type="submit">Search</button>
+      <button class="btn" type="button" id="geo" title="Use my location" aria-label="Use my location">📍</button>
+    </form>
+    <div class="seg" role="group" aria-label="Units"><button type="button" id="uc" aria-pressed="true">°C</button><button type="button" id="uf" aria-pressed="false">°F</button></div>
+  </header>
+
+  <details class="key" id="keybox">
+    <summary>OpenWeatherMap API key</summary>
+    <div class="r"><label for="key" style="position:absolute;left:-9999px">API key</label><input id="key" type="password" placeholder="Paste your API key" autocomplete="off"><button class="btn main" id="savekey" type="button">Save key</button><button class="btn" id="clearkey" type="button">Remove</button></div>
+    <p>Get a free key at openweathermap.org/api. A new key can take up to a couple of hours to activate. It is stored only in this browser.</p>
+  </details>
+
+  <div class="banner" id="banner" hidden></div>
+  <div class="recent" id="recent"></div>
+  <div class="panel state" id="status" role="status" aria-live="polite"></div>
+
+  <div id="out" hidden>
+    <section class="now" aria-label="Current weather">
+      <div class="panel cur" id="cur"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+    <h3 class="sec">5-day forecast</h3>
+    <div class="fc" id="fc"></div>
+  </div>
+  <footer>Data from OpenWeatherMap. Demo mode uses sample data.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
